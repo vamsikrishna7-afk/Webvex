@@ -13,7 +13,11 @@ const currentDir = path.dirname(currentFile);
 const webDirectory = path.join(currentDir, "..", "web");
 
 app.disable("x-powered-by");
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: false
+  })
+);
 app.use(express.json({ limit: "32kb" }));
 app.use(cors({ origin: process.env.WEB_ORIGIN || false }));
 
