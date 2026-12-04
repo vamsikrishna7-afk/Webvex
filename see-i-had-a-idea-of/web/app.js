@@ -210,4 +210,45 @@ document.querySelector("#add-device-button")?.addEventListener("click", async ()
   await loadDevices();
 });
 
+async function loadEvents() {
+  const savedSession = localStorage.getItem("webvex_session");
+
+  if (!savedSession) {
+    return;
+  }
+
+  const session = JSON.parse(savedSession);
+
+  const response = await fetch("/api/v1/events", {
+    headers: {
+      Authorization: `Bearer ${session.access_token}`
+    }
+  });
+
+  if (!response.ok) {
+    return;
+  }
+
+  const data = await response.json();
+  const events = data.events || [];
+  const timeline = document.querySelector("#timeline-empty");
+
+  if (!timeline || events.length === 0) {
+    return;
+  }
+
+  timeline.innerHTML = events
+    .map(
+      (event) => `
+        <div class="timeline-event">
+          <strong>${event.event_type}</strong>
+          <p>${event.device_name}</p>
+          <small>${new Date(event.occurred_at).toLocaleString()}</small>
+        </div>
+      `
+    )
+    .join("");
+}
+
 loadDevices();
+loadEvents();
