@@ -7,8 +7,8 @@ object InputValidator {
     private val telegramTokenRegex = Regex("""^\d{6,15}:[A-Za-z0-9_-]{30,64}$""")
     private val telegramNumericChatRegex = Regex("""^-?\d{5,20}$""")
     private val telegramUsernameChatRegex = Regex("""^@[A-Za-z][A-Za-z0-9_]{3,31}$""")
-    private val tokenRedactionRegex = Regex("""\b\d{6,15}:[A-Za-z0-9_-]{20,}\b""")
-
+    private val tokenRedactionRegex =
+    Regex("""(?<![A-Za-z0-9_])(?:bot)?\d{6,15}:[A-Za-z0-9_-]{20,}(?![A-Za-z0-9_])""")
     sealed class ValidationResult {
         data object Valid : ValidationResult()
         data class Invalid(val reason: String) : ValidationResult()
