@@ -141,3 +141,70 @@ avatarButton?.addEventListener("click", () => {
   showLogin();
   setMessage("You have been logged out.");
 });
+async function loadDevices() {
+  const savedSession = localStorage.getItem("webvex_session");
+
+  if (!savedSession) {
+    return;
+  }
+
+  const session = JSON.parse(savedSession);
+
+  const response = await fetch("/api/v1/devices", {
+    headers: {
+      Authorization: `Bearer ${session.access_token}`
+    }
+  });
+
+  if (!response.ok) {
+    return;
+  }
+
+  const data = await response.json();
+  const devices = data.devices || [];
+
+  document.querySelector("#device-count").textContent = devices.length;
+  document.querySelector("#device-status").textContent =
+    devices.length > 0
+      ? devices.map((device) => device.device_name).join(", ")
+      : "No device registered";
+}
+
+document.querySelector("#add-device-button")?.addEventListener("click", async () => {
+  const deviceName = window.prompt("Enter a name for this device:");
+
+  if (!deviceName) {
+    return;
+  }
+
+  const savedSession = localStorage.getItem("webvex_session");
+
+  if (!savedSession) {
+    window.alert("Please log in first.");
+    return;
+  }
+
+  const session = JSON.parse(savedSession);
+
+  const response = await fetch("/api/v1/devices", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${session.access_token}`
+    },
+    body: JSON.stringify({
+      deviceName,
+      platform: "android"
+    })
+  });
+
+  if (!response.ok) {
+    window.alert("Could not register the device.");
+    return;
+  }
+
+  window.alert("Device registered successfully.");
+  await loadDevices();
+});
+
+loadDevices();
