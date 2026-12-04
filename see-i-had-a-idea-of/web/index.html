@@ -48,7 +48,14 @@
         <section class="hero"><div><p class="eyebrow cyan">WEBVEX PROTECTION</p><h2>Your devices are watching out.</h2><p>Encrypted evidence stays on your devices until you choose a delivery channel.</p></div><div class="shield">✓</div></section>
         <section class="stats" aria-label="Security summary">
           <article><span class="stat-label">Protection status</span><strong class="green">Active</strong><small>Last checked just now</small></article>
-          <article><span class="stat-label">Protected devices</span><strong>1</strong><small>Redmi 13R 5G</small></article>
+          <article>
+  <span class="stat-label">Protected devices</span>
+  <strong id="device-count">0</strong>
+  <small id="device-status">No device registered</small>
+  <button id="add-device-button" class="outline" type="button">
+    Add device
+  </button>
+</article>
           <article><span class="stat-label">Events this month</span><strong>0</strong><small>No suspicious activity</small></article>
         </section>
         <section class="content-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>Evidence timeline</h3></div><a href="#timeline" data-route="timeline">View all</a></div><div class="empty"><div class="empty-icon">◌</div><strong>Nothing suspicious</strong><p>Webvex will show encrypted security events here.</p></div></article><article class="panel"><div class="panel-heading"><div><p class="eyebrow">DELIVERY</p><h3>Alert channels</h3></div><a href="#delivery" data-route="delivery">Manage</a></div><div class="channel"><span class="channel-icon telegram">✈</span><div><strong>Telegram</strong><small>Not connected</small></div><button class="outline" data-connect="Telegram">Connect</button></div><div class="channel"><span class="channel-icon drive">◆</span><div><strong>Google Drive</strong><small>Not connected</small></div><button class="outline" data-connect="Google Drive">Connect</button></div></article></section>
