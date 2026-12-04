@@ -22,11 +22,7 @@ app.get("/health", (_request, response) => {
   response.json({ service: "webvex-api", status: "ok" });
 });
 
-app.get("/api/v1", (_request, response) => {
-  response.json({ name: "Webvex API", version: "0.1.0", status: "scaffold" });
-});
-
-app.get("*", (_request, response) => {
+app.get("/", (_request, response) => {
   response.sendFile(path.join(webDirectory, "index.html"));
 });
 
