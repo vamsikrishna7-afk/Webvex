@@ -10,6 +10,9 @@ const shell = document.querySelector(".shell");
 function showDashboard() {
   authScreen.style.display = "none";
   shell.style.display = "flex";
+
+  loadDevices();
+  loadEvents();
 }
 
 function showLogin() {
