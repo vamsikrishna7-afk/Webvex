@@ -133,3 +133,11 @@ async function startWebvex() {
 }
 
 startWebvex();
+
+const avatarButton = document.querySelector(".avatar");
+
+avatarButton?.addEventListener("click", () => {
+  localStorage.removeItem("webvex_session");
+  showLogin();
+  setMessage("You have been logged out.");
+});
