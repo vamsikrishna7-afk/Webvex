@@ -9,6 +9,28 @@
     <script type="module" src="app.js"></script>
   </head>
   <body>
+    <section id="auth-screen" style="max-width:420px;margin:80px auto;padding:32px;background:#0b1b2d;border:1px solid #1d344c;border-radius:16px;color:#e7edf5">
+  <p class="eyebrow cyan">WEBVEX SECURITY CONSOLE</p>
+  <h1>Welcome to Webvex</h1>
+  <p id="auth-message">Sign in or create your account.</p>
+
+  <form id="auth-form">
+    <label>
+      Email
+      <input id="auth-email" type="email" required autocomplete="email">
+    </label>
+
+    <label>
+      Password
+      <input id="auth-password" type="password" required minlength="8" autocomplete="current-password">
+    </label>
+
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button type="submit" data-auth-action="login">Log in</button>
+      <button type="button" data-auth-action="signup">Create account</button>
+    </div>
+  </form>
+</section>
     <div class="shell">
       <aside class="sidebar">
         <div class="brand"><span class="brand-mark">W</span><span>webvex</span></div>
