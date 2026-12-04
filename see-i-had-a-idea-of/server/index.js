@@ -115,7 +115,68 @@ app.post("/api/v1/devices", requireSupabaseUser, async (request, response) => {
 
   response.status(201).json({ device: result.rows[0] });
 });
-async function startServer() {
+async function startServer() 
+app.get("/api/v1/events", requireSupabaseUser, async (request, response) => {
+  const result = await pool.query(
+    `select
+       security_events.id,
+       security_events.event_type,
+       security_events.occurred_at,
+       security_events.latitude,
+       security_events.longitude,
+       security_events.evidence_status,
+       devices.device_name
+     from security_events
+     join devices on devices.id = security_events.device_id
+     where devices.owner_email = $1
+     order by security_events.occurred_at desc
+     limit 100`,
+    [request.user.email]
+  );
+
+  response.json({ events: result.rows });
+});
+
+app.post("/api/v1/events", requireSupabaseUser, async (request, response) => {
+  const {
+    deviceId,
+    eventType,
+    latitude = null,
+    longitude = null,
+    evidenceStatus = "local_only"
+  } = request.body;
+
+  if (!deviceId || !eventType) {
+    return response.status(400).json({
+      error: "deviceId and eventType are required"
+    });
+  }
+
+  const result = await pool.query(
+    `insert into security_events
+      (device_id, event_type, latitude, longitude, evidence_status)
+     select id, $2, $3, $4, $5
+     from devices
+     where id = $1 and owner_email = $6
+     returning id, device_id, event_type, occurred_at, evidence_status`,
+    [
+      deviceId,
+      eventType,
+      latitude,
+      longitude,
+      evidenceStatus,
+      request.user.email
+    ]
+  );
+
+  if (result.rowCount === 0) {
+    return response.status(404).json({
+      error: "Device not found"
+    });
+  }
+
+  response.status(201).json({ event: result.rows[0] });
+});{
   try {
     await verifyDatabase();
 
