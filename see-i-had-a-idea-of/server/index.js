@@ -19,6 +19,13 @@ app.use(cors({ origin: process.env.WEB_ORIGIN || false }));
 
 app.use(express.static(webDirectory));
 
+app.get("/config", (_request, response) => {
+  response.json({
+    supabaseUrl: process.env.SUPABASE_URL,
+    supabasePublishableKey: process.env.SUPABASE_PUBLISHABLE_KEY
+  });
+});
+
 app.get("/", (_request, response) => {
   response.sendFile(path.join(webDirectory, "index.html"));
 });
