@@ -4,8 +4,7 @@ import helmet from "helmet";
 import cors from "cors";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { verifyDatabase } from "./db.js";
-import { pool } from "./db.js";
+import { pool, verifyDatabase } from "./db.js";
 
 const app = express();
 const port = Number(process.env.PORT || 10000);
