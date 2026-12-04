@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Webvex</string>
+    <string name="device_admin_label">Webvex Lock-Screen Event Listener</string>
+    <string name="device_admin_description">Optional device-owner permission used solely to detect failed unlock attempts where supported by your Android version and manufacturer. Webvex never reads or stores your PIN or password.</string>
+</resources>

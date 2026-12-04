@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Webvex privacy-first device security dashboard" />
+    <title>Webvex — Security dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">W</span><span>webvex</span></div>
+        <nav aria-label="Main navigation">
+          <a class="active" href="#dashboard" data-route="dashboard">Overview</a>
+          <a href="#timeline" data-route="timeline">Evidence timeline</a>
+          <a href="#devices" data-route="devices">Devices</a>
+          <a href="#delivery" data-route="delivery">Delivery channels</a>
+          <a href="#settings" data-route="settings">Settings</a>
+        </nav>
+        <div class="privacy-note"><span class="status-dot"></span><div><strong>Privacy mode</strong><small>No tracking enabled</small></div></div>
+      </aside>
+      <main class="main" id="dashboard">
+        <header class="topbar"><div><p class="eyebrow">SECURITY CONSOLE</p><h1>Good morning, Vamsi</h1></div><button class="avatar" aria-label="Open profile">VK</button></header>
+        <section class="hero"><div><p class="eyebrow cyan">WEBVEX PROTECTION</p><h2>Your devices are watching out.</h2><p>Encrypted evidence stays on your devices until you choose a delivery channel.</p></div><div class="shield">✓</div></section>
+        <section class="stats" aria-label="Security summary">
+          <article><span class="stat-label">Protection status</span><strong class="green">Active</strong><small>Last checked just now</small></article>
+          <article><span class="stat-label">Protected devices</span><strong>1</strong><small>Redmi 13R 5G</small></article>
+          <article><span class="stat-label">Events this month</span><strong>0</strong><small>No suspicious activity</small></article>
+        </section>
+        <section class="content-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>Evidence timeline</h3></div><a href="#timeline" data-route="timeline">View all</a></div><div class="empty"><div class="empty-icon">◌</div><strong>Nothing suspicious</strong><p>Webvex will show encrypted security events here.</p></div></article><article class="panel"><div class="panel-heading"><div><p class="eyebrow">DELIVERY</p><h3>Alert channels</h3></div><a href="#delivery" data-route="delivery">Manage</a></div><div class="channel"><span class="channel-icon telegram">✈</span><div><strong>Telegram</strong><small>Not connected</small></div><button class="outline" data-connect="Telegram">Connect</button></div><div class="channel"><span class="channel-icon drive">◆</span><div><strong>Google Drive</strong><small>Not connected</small></div><button class="outline" data-connect="Google Drive">Connect</button></div></article></section>
+        <footer><span>Webvex is open source and privacy-first.</span><a href="#privacy">Privacy policy</a><span>v0.1 prototype</span></footer>
+      </main>
+    </div>
+  </body>
+</html>
